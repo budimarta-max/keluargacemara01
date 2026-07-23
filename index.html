@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif BIPA Dasar: Keluarga</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Cartoon Style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Fredoka', cursive, sans-serif;
+            background-color: #FFF9E6;
+            background-image: 
+                radial-gradient(#4ECDC4 12%, transparent 13%),
+                radial-gradient(#FF6B6B 12%, transparent 13%);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        /* Cartoon Neubrutalism Box & Button Effects */
+        .cartoon-box {
+            border: 4px solid #1D2D44;
+            box-shadow: 6px 6px 0px #1D2D44;
+            transition: all 0.15s ease-in-out;
+        }
+
+        .cartoon-box-sm {
+            border: 3px solid #1D2D44;
+            box-shadow: 4px 4px 0px #1D2D44;
+        }
+
+        .cartoon-btn {
+            border: 3px solid #1D2D44;
+            box-shadow: 0px 5px 0px #1D2D44;
+            transition: all 0.1s ease;
+        }
+
+        .cartoon-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0px 7px 0px #1D2D44;
+        }
+
+        .cartoon-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0px 2px 0px #1D2D44;
+        }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.98); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(0.98); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .animate-bounce-slow {
+            animation: bounce-slow 2.5s infinite ease-in-out;
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .timer-warning {
+            animation: pulse-ring 0.6s infinite ease-in-out;
+            background-color: #FF6B6B !important;
+            color: white !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFE66D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1D2D44;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 md:p-6 text-[#1D2D44]">
+
+    <!-- Main Game Container -->
+    <div id="game-container" class="w-full max-w-3xl bg-white rounded-3xl cartoon-box p-4 md:p-8 relative overflow-hidden my-auto">
+        
+        <!-- Decorative Background Bubbles -->
+        <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#FFE66D] rounded-full cartoon-box-sm -z-0 opacity-40"></div>
+        <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-[#4ECDC4] rounded-full cartoon-box-sm -z-0 opacity-40"></div>
+
+        <!-- ================= START SCREEN ================= -->
+        <div id="screen-start" class="relative z-10 flex flex-col items-center text-center space-y-5">
+            <!-- Cartoon Icon -->
+            <div class="w-24 h-24 md:w-32 md:h-32 bg-[#9B5DE5] rounded-full cartoon-box flex items-center justify-center animate-bounce-slow text-5xl md:text-6xl text-white">
+                👨‍👩‍👧‍👦
+            </div>
+
+            <div>
+                <span class="inline-block bg-[#FFE66D] text-[#1D2D44] px-4 py-1.5 rounded-full text-xs md:text-sm font-bold cartoon-box-sm mb-2">
+                    BIPA LEVEL DASAR (A1 - A2)
+                </span>
+                <h1 class="text-2xl md:text-4xl font-black text-[#1D2D44] tracking-wide">
+                    Belajar Kosakata Keluarga
+                </h1>
+                <p class="text-sm md:text-base font-semibold text-gray-600 mt-2 max-w-lg">
+                    Mari mengenal sebutan anggota keluarga dalam Bahasa Indonesia melalui kuis bergaya kartun yang seru!
+                </p>
+            </div>
+
+            <!-- Rules Badges -->
+            <div class="grid grid-cols-3 gap-2 md:gap-4 w-full max-w-md my-2">
+                <div class="bg-[#4ECDC4] p-3 rounded-2xl cartoon-box-sm text-center">
+                    <div class="text-[10px] md:text-xs font-bold text-white uppercase tracking-wider">Jumlah Soal</div>
+                    <div class="text-lg md:text-2xl font-black text-[#1D2D44]">20 Soal</div>
+                </div>
+                <div class="bg-[#FFE66D] p-3 rounded-2xl cartoon-box-sm text-center">
+                    <div class="text-[10px] md:text-xs font-bold text-[#1D2D44] uppercase tracking-wider">Durasi</div>
+                    <div class="text-lg md:text-2xl font-black text-[#1D2D44]">140 Detik</div>
+                </div>
+                <div class="bg-[#FF6B6B] p-3 rounded-2xl cartoon-box-sm text-center">
+                    <div class="text-[10px] md:text-xs font-bold text-white uppercase tracking-wider">Max Skor</div>
+                    <div class="text-lg md:text-2xl font-black text-white">100 Poin</div>
+                </div>
+            </div>
+
+            <!-- Start Button -->
+            <button id="btn-start" class="w-full max-w-sm bg-[#118AB2] hover:bg-[#0d6e8e] text-white py-4 px-8 rounded-2xl text-lg md:text-xl font-black cartoon-btn flex items-center justify-center space-x-3 cursor-pointer">
+                <span>Mulai Kuis</span>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- ================= QUIZ SCREEN ================= -->
+        <div id="screen-quiz" class="relative z-10 hidden flex-col">
+            <!-- Top Bar -->
+            <div class="flex items-center justify-between mb-3 gap-2">
+                <!-- Question Counter -->
+                <div class="bg-[#4ECDC4] text-[#1D2D44] px-3 py-1.5 md:px-4 md:py-2 rounded-2xl cartoon-box-sm font-bold text-xs md:text-sm flex items-center space-x-1">
+                    <span>Soal</span>
+                    <span id="quiz-progress-text" class="text-sm md:text-lg font-black text-white">1/20</span>
+                </div>
+
+                <!-- Timer Badge -->
+                <div id="timer-badge" class="bg-[#FFE66D] text-[#1D2D44] px-3 py-1.5 md:px-5 md:py-2 rounded-2xl cartoon-box-sm font-black text-xs md:text-base flex items-center space-x-2">
+                    <span class="text-sm md:text-lg">⏳</span>
+                    <span id="timer-text">140s</span>
+                </div>
+
+                <!-- Score Badge -->
+                <div class="bg-[#FF6B6B] text-white px-3 py-1.5 md:px-4 md:py-2 rounded-2xl cartoon-box-sm font-bold text-xs md:text-sm flex items-center space-x-1">
+                    <span>Skor:</span>
+                    <span id="quiz-score-text" class="text-sm md:text-lg font-black">0</span>
+                </div>
+            </div>
+
+            <!-- Visual Progress Bar -->
+            <div class="w-full bg-gray-200 h-3.5 rounded-full cartoon-box-sm mb-4 overflow-hidden p-0.5">
+                <div id="progress-bar-fill" class="bg-[#06D6A0] h-full rounded-full transition-all duration-300 w-0"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-[#F8F9FA] p-4 md:p-6 rounded-3xl cartoon-box mb-4 relative">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="question-category" class="bg-[#118AB2] text-white text-[11px] md:text-xs font-bold px-3 py-1 rounded-full cartoon-box-sm">
+                        Kategori Soal
+                    </span>
+                    <button id="audio-hint-btn" class="cursor-pointer bg-[#FFE66D] p-2 rounded-full cartoon-box-sm hover:scale-105 active:scale-95 transition flex items-center gap-1 text-xs font-bold" title="Dengarkan Pengucapan">
+                        <span>🔊</span> <span class="hidden sm:inline text-[11px]">Dengar</span>
+                    </button>
+                </div>
+
+                <!-- Question Text -->
+                <h2 id="question-text" class="text-base md:text-xl font-bold text-[#1D2D44] leading-snug min-h-[50px] my-2">
+                    Memuat pertanyaan...
+                </h2>
+                
+                <!-- Vocabulary Helper Badge -->
+                <div id="vocab-hint" class="mt-2 text-xs md:text-sm font-semibold text-[#118AB2] bg-cyan-50 p-2 rounded-xl border border-cyan-200 hidden">
+                    💡 <span class="font-bold">Glosarium BIPA:</span> <span id="vocab-hint-text">...</span>
+                </div>
+            </div>
+
+            <!-- Options Grid -->
+            <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 md:gap-3 mb-3">
+                <!-- Buttons rendered dynamically -->
+            </div>
+
+            <!-- Feedback Alert Overlay -->
+            <div id="feedback-box" class="hidden p-3 rounded-2xl cartoon-box-sm text-center font-bold text-xs md:text-sm mb-2">
+                <span id="feedback-text"></span>
+            </div>
+        </div>
+
+        <!-- ================= END / RESULTS SCREEN ================= -->
+        <div id="screen-end" class="relative z-10 hidden flex-col items-center text-center space-y-4">
+            <!-- Trophy Display -->
+            <div class="w-20 h-20 md:w-28 md:h-28 bg-[#FFE66D] rounded-full cartoon-box flex items-center justify-center animate-bounce-slow text-4xl md:text-5xl">
+                <span id="result-emoji">🏆</span>
+            </div>
+
+            <div>
+                <h1 class="text-2xl md:text-3xl font-black text-[#1D2D44]">
+                    Permainan Selesai!
+                </h1>
+                <p id="result-subtitle" class="text-xs md:text-sm text-gray-600 font-semibold mt-1">
+                    Berikut adalah hasil kuis BIPA Dasar kamu:
+                </p>
+            </div>
+
+            <!-- Final Score Display -->
+            <div class="bg-[#06D6A0] text-[#1D2D44] p-5 rounded-3xl cartoon-box w-full max-w-sm relative">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#1D2D44]">Skor Akhir Kamu</div>
+                <div class="text-4xl md:text-5xl font-black my-1 drop-shadow-md text-[#1D2D44]">
+                    <span id="final-score">0</span><span class="text-2xl text-white">/100</span>
+                </div>
+                <div id="result-status-badge" class="inline-block bg-white text-[#1D2D44] font-black px-4 py-1 rounded-full cartoon-box-sm text-xs md:text-sm mt-1">
+                    Luar Biasa! 🌟
+                </div>
+            </div>
+
+            <!-- Stat Breakdown -->
+            <div class="grid grid-cols-2 gap-3 w-full max-w-sm text-left text-xs md:text-sm">
+                <div class="bg-gray-100 p-3 rounded-2xl cartoon-box-sm flex justify-between items-center">
+                    <span class="font-bold text-gray-600">Jawaban Benar</span>
+                    <span id="stat-correct" class="font-black text-green-600 text-sm md:text-base">0/20</span>
+                </div>
+                <div class="bg-gray-100 p-3 rounded-2xl cartoon-box-sm flex justify-between items-center">
+                    <span class="font-bold text-gray-600">Sisa Waktu</span>
+                    <span id="stat-time" class="font-black text-[#118AB2] text-sm md:text-base">0s</span>
+                </div>
+            </div>
+
+            <!-- Restart Button -->
+            <div class="w-full max-w-sm pt-2">
+                <button id="btn-restart" class="w-full bg-[#FF6B6B] hover:bg-[#e05353] text-white py-3.5 px-6 rounded-2xl font-black cartoon-btn flex items-center justify-center space-x-2 cursor-pointer text-base md:text-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>Coba Lagi</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Canvas Confetti Overlay -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        // ================= GAME DATA & STATE =================
+        const GAME_DURATION = 140; // 140 seconds total
+        
+        let currentState = {
+            screen: 'start',
+            currentQuestionIndex: 0,
+            score: 0,
+            correctCount: 0,
+            timeLeft: GAME_DURATION,
+            timerInterval: null,
+            canAnswer: true
+        };
+
+        // 20 Basic BIPA Questions (Level A1-A2) - Topic: Family (Keluarga)
+        // 5 Points per question -> Max 100 points
+        const questionsData = [
+            {
+                category: "Orang Tua",
+                question: "Orang tua laki-laki kita dipanggil...",
+                hint: "Father",
+                options: ["Ayah / Bapak", "Paman", "Kakek", "Abang"],
+                answer: 0
+            },
+            {
+                category: "Orang Tua",
+                question: "Orang tua perempuan kita dipanggil...",
+                hint: "Mother",
+                options: ["Bibi", "Ibu / Mama", "Nenek", "Kakak"],
+                answer: 1
+            },
+            {
+                category: "Kakek dan Nenek",
+                question: "Ayah dari ayah atau ibu kita dipanggil...",
+                hint: "Grandfather",
+                options: ["Paman", "Suami", "Kakek", "Anak"],
+                answer: 2
+            },
+            {
+                category: "Kakek dan Nenek",
+                question: "Ibu dari ayah atau ibu kita dipanggil...",
+                hint: "Grandmother",
+                options: ["Nenek", "Bibi", "Istri", "Adik"],
+                answer: 0
+            },
+            {
+                category: "Saudara Kandung",
+                question: "Saudara laki-laki yang lebih tua dinamakan...",
+                hint: "Older brother",
+                options: ["Adik Laki-laki", "Paman", "Kakak Laki-laki", "Kakek"],
+                answer: 2
+            },
+            {
+                category: "Saudara Kandung",
+                question: "Saudara perempuan yang lebih tua dinamakan...",
+                hint: "Older sister",
+                options: ["Kakak Perempuan", "Bibi", "Nenek", "Adik Perempuan"],
+                answer: 0
+            },
+            {
+                category: "Saudara Kandung",
+                question: "Saudara yang usianya lebih muda dari kita disebut...",
+                hint: "Younger sibling",
+                options: ["Kakak", "Adik", "Paman", "Kakek"],
+                answer: 1
+            },
+            {
+                category: "Paman dan Bibi",
+                question: "Saudara laki-laki dari ayah atau ibu kita dipanggil...",
+                hint: "Uncle",
+                options: ["Kakek", "Paman / Om", "Ayah", "Abang"],
+                answer: 1
+            },
+            {
+                category: "Paman dan Bibi",
+                question: "Saudara perempuan dari ayah atau ibu kita dipanggil...",
+                hint: "Aunt",
+                options: ["Nenek", "Ibu", "Bibi / Tante", "Kakak"],
+                answer: 2
+            },
+            {
+                category: "Kerabat",
+                question: "Anak dari paman atau bibi kita adalah...",
+                hint: "Cousin",
+                options: ["Keponakan", "Sepupu", "Cucu", "Adik"],
+                answer: 1
+            },
+            {
+                category: "Pasangan Suami Istri",
+                question: "Pria yang menikah dengan seorang wanita adalah seorang...",
+                hint: "Husband",
+                options: ["Suami", "Istri", "Anak", "Kakek"],
+                answer: 0
+            },
+            {
+                category: "Pasangan Suami Istri",
+                question: "Wanita yang menikah dengan seorang pria adalah seorang...",
+                hint: "Wife",
+                options: ["Bibi", "Istri", "Nenek", "Keponakan"],
+                answer: 1
+            },
+            {
+                category: "Anak dan Cucu",
+                question: "Anak dari anak kita dinamakan...",
+                hint: "Grandchild",
+                options: ["Sepupu", "Keponakan", "Cucu", "Adik"],
+                answer: 2
+            },
+            {
+                category: "Anak dan Cucu",
+                question: "Anak laki-laki atau perempuan kita dinamakan...",
+                hint: "Child / Son / Daughter",
+                options: ["Anak", "Orang tua", "Paman", "Kakek"],
+                answer: 0
+            },
+            {
+                category: "Kosakata Umum",
+                question: "Kata 'Family' dalam Bahasa Indonesia artinya adalah...",
+                hint: "Translation of 'Family'",
+                options: ["Sekolah", "Keluarga", "Rumah", "Teman"],
+                answer: 1
+            },
+            {
+                category: "Orang Tua",
+                question: "Ayah dan Ibu secara bersama-sama disebut sebagai...",
+                hint: "Parents",
+                options: ["Orang tua", "Saudara", "Anak-anak", "Tetangga"],
+                answer: 0
+            },
+            {
+                category: "Sebutan Gender",
+                question: "Kata 'Laki-laki' dalam konteks keluarga berarti...",
+                hint: "Male / Man",
+                options: ["Female", "Male", "Children", "Parent"],
+                answer: 1
+            },
+            {
+                category: "Sebutan Gender",
+                question: "Kata 'Perempuan' dalam konteks keluarga berarti...",
+                hint: "Female / Woman",
+                options: ["Female", "Male", "Uncle", "Brother"],
+                answer: 0
+            },
+            {
+                category: "Kerabat",
+                question: "Anak dari kakak atau adik kita dinamakan...",
+                hint: "Niece / Nephew",
+                options: ["Sepupu", "Keponakan", "Cucu", "Mertua"],
+                answer: 1
+            },
+            {
+                category: "Kosakata Umum",
+                question: "Foto bersama seluruh anggota keluarga dinamakan foto...",
+                hint: "Family photo",
+                options: ["Keluarga", "Sekolah", "Kelas", "Kantor"],
+                answer: 0
+            }
+        ];
+
+        // Web Audio Synthesizer Class for SFX
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            playCorrect() {
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                
+                // C5 -> E5 -> G5 -> C6 Arpeggio
+                const freqs = [523.25, 659.25, 783.99, 1046.50];
+                freqs.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.value = f;
+                    gain.gain.setValueAtTime(0.12, now + i * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.07);
+                    osc.stop(now + i * 0.07 + 0.22);
+                });
+            }
+
+            playWrong() {
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, now);
+                osc.frequency.linearRampToValueAtTime(120, now + 0.25);
+                
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+
+            playClick() {
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(450, now);
+                osc.frequency.exponentialRampToValueAtTime(850, now + 0.04);
+                
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.04);
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.04);
+            }
+
+            playWin() {
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                
+                notes.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.value = f;
+                    gain.gain.setValueAtTime(0.15, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 0.4);
+                });
+            }
+
+            speakText(text) {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'id-ID';
+                    utterance.rate = 0.88;
+                    window.speechSynthesis.speak(utterance);
+                }
+            }
+        }
+
+        const soundFX = new SoundFX();
+
+        // ================= GAME LOGIC =================
+        function switchScreen(screenName) {
+            currentState.screen = screenName;
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('flex');
+            document.getElementById('screen-end').classList.add('hidden');
+            document.getElementById('screen-end').classList.remove('flex');
+
+            if (screenName === 'start') {
+                document.getElementById('screen-start').classList.remove('hidden');
+            } else if (screenName === 'quiz') {
+                document.getElementById('screen-quiz').classList.remove('hidden');
+                document.getElementById('screen-quiz').classList.add('flex');
+            } else if (screenName === 'end') {
+                document.getElementById('screen-end').classList.remove('hidden');
+                document.getElementById('screen-end').classList.add('flex');
+            }
+        }
+
+        function startGame() {
+            soundFX.playClick();
+            currentState.currentQuestionIndex = 0;
+            currentState.score = 0;
+            currentState.correctCount = 0;
+            currentState.timeLeft = GAME_DURATION;
+            currentState.canAnswer = true;
+
+            updateUIHeader();
+            switchScreen('quiz');
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(currentState.timerInterval);
+            
+            currentState.timerInterval = setInterval(() => {
+                currentState.timeLeft--;
+                updateTimerUI();
+
+                if (currentState.timeLeft <= 0) {
+                    clearInterval(currentState.timerInterval);
+                    finishGame(true); // Time's up
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const timerText = document.getElementById('timer-text');
+            const timerBadge = document.getElementById('timer-badge');
+            
+            timerText.innerText = `${currentState.timeLeft}s`;
+
+            if (currentState.timeLeft <= 25) {
+                timerBadge.classList.add('timer-warning');
+            } else {
+                timerBadge.classList.remove('timer-warning');
+            }
+        }
+
+        function updateUIHeader() {
+            document.getElementById('quiz-progress-text').innerText = `${currentState.currentQuestionIndex + 1}/${questionsData.length}`;
+            document.getElementById('quiz-score-text').innerText = currentState.score;
+            
+            // Visual Progress Bar
+            const percent = ((currentState.currentQuestionIndex) / questionsData.length) * 100;
+            document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+        }
+
+        function loadQuestion() {
+            currentState.canAnswer = true;
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+
+            const currentQ = questionsData[currentState.currentQuestionIndex];
+
+            // Set Category & Question Text
+            document.getElementById('question-category').innerText = currentQ.category;
+            document.getElementById('question-text').innerText = `${currentState.currentQuestionIndex + 1}. ${currentQ.question}`;
+
+            // Set Vocab Hint
+            const vocabHintBox = document.getElementById('vocab-hint');
+            if (currentQ.hint) {
+                document.getElementById('vocab-hint-text').innerText = currentQ.hint;
+                vocabHintBox.classList.remove('hidden');
+            } else {
+                vocabHintBox.classList.add('hidden');
+            }
+
+            // Audio Speech Handler
+            document.getElementById('audio-hint-btn').onclick = () => {
+                soundFX.speakText(currentQ.question);
+            };
+
+            // Render Options
+            const optionsContainer = document.getElementById('options-grid');
+            optionsContainer.innerHTML = '';
+
+            const optionColors = [
+                'bg-[#FFE66D] hover:bg-[#ffd82b]',
+                'bg-[#4ECDC4] hover:bg-[#38b2aa] text-[#1D2D44]',
+                'bg-[#FF6B6B] hover:bg-[#ff4747] text-white',
+                'bg-[#118AB2] hover:bg-[#0e6f8f] text-white'
+            ];
+
+            currentQ.options.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full p-3 md:p-4 rounded-2xl cartoon-btn font-bold text-left sm:text-center text-sm md:text-base text-[#1D2D44] flex items-center justify-between sm:justify-center ${optionColors[index % optionColors.length]} cursor-pointer`;
+                btn.innerHTML = `
+                    <span class="inline-block w-7 h-7 rounded-full bg-white/40 text-center leading-7 font-black text-xs mr-2">${String.fromCharCode(65 + index)}</span>
+                    <span class="flex-1">${optText}</span>
+                `;
+
+                btn.onclick = () => handleAnswerSelect(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            updateUIHeader();
+        }
+
+        function handleAnswerSelect(selectedIndex, selectedBtn) {
+            if (!currentState.canAnswer) return;
+            currentState.canAnswer = false;
+
+            const currentQ = questionsData[currentState.currentQuestionIndex];
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackText = document.getElementById('feedback-text');
+            const questionCard = document.getElementById('question-card');
+
+            const allButtons = document.querySelectorAll('#options-grid button');
+
+            if (selectedIndex === currentQ.answer) {
+                // Correct Answer: 5 Points per question (20 questions = 100 max points)
+                soundFX.playCorrect();
+                currentState.score += 5;
+                currentState.correctCount++;
+
+                selectedBtn.classList.add('ring-4', 'ring-green-500', 'bg-green-400');
+                
+                feedbackBox.className = "p-3 rounded-2xl cartoon-box-sm text-center font-bold text-xs md:text-sm mb-2 bg-green-100 text-green-800 border-green-400 block";
+                feedbackText.innerText = `🎉 Benar! Jawaban: ${currentQ.options[currentQ.answer]}`;
+            } else {
+                // Wrong Answer
+                soundFX.playWrong();
+                questionCard.classList.add('animate-shake');
+                setTimeout(() => questionCard.classList.remove('animate-shake'), 400);
+
+                selectedBtn.classList.add('ring-4', 'ring-red-500', 'bg-red-300');
+                allButtons[currentQ.answer].classList.add('ring-4', 'ring-green-500');
+
+                feedbackBox.className = "p-3 rounded-2xl cartoon-box-sm text-center font-bold text-xs md:text-sm mb-2 bg-red-100 text-red-800 border-red-400 block";
+                feedbackText.innerText = `❌ Salah! Jawaban benar: ${currentQ.options[currentQ.answer]}`;
+            }
+
+            document.getElementById('quiz-score-text').innerText = currentState.score;
+
+            // Wait then move to next question
+            setTimeout(() => {
+                currentState.currentQuestionIndex++;
+                if (currentState.currentQuestionIndex < questionsData.length) {
+                    loadQuestion();
+                } else {
+                    finishGame(false);
+                }
+            }, 1200);
+        }
+
+        function finishGame(timeOut = false) {
+            clearInterval(currentState.timerInterval);
+
+            // Update End Screen Stats
+            document.getElementById('final-score').innerText = currentState.score;
+            document.getElementById('stat-correct').innerText = `${currentState.correctCount}/20`;
+            document.getElementById('stat-time').innerText = `${currentState.timeLeft}s`;
+
+            const badge = document.getElementById('result-status-badge');
+            const emoji = document.getElementById('result-emoji');
+            const subtitle = document.getElementById('result-subtitle');
+
+            if (timeOut) {
+                subtitle.innerText = "Waktu 140 detik telah habis! Tetap semangat belajar!";
+            } else {
+                subtitle.innerText = "Hebat! Kamu telah menyelesaikan seluruh soal BIPA Dasar!";
+            }
+
+            if (currentState.score === 100) {
+                badge.innerText = "Sempurna! BIPA Dasar Master 🌟🌟🌟";
+                emoji.innerText = "👑";
+                soundFX.playWin();
+                triggerConfetti();
+            } else if (currentState.score >= 75) {
+                badge.innerText = "Sangat Bagus! (Hebat Sekali) 🏆";
+                emoji.innerText = "🥇";
+                soundFX.playWin();
+                triggerConfetti();
+            } else if (currentState.score >= 50) {
+                badge.innerText = "Bagus! Teruskan Belajar 🎯";
+                emoji.innerText = "🎉";
+            } else {
+                badge.innerText = "Ayo Latihan Lagi! 💪";
+                emoji.innerText = "📖";
+            }
+
+            switchScreen('end');
+        }
+
+        // Lightweight Canvas Confetti Animation
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#118AB2', '#9B5DE5', '#06D6A0'];
+
+            for (let i = 0; i < 90; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.7) * 15,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+
+            let animationFrame;
+
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.3; // Gravity
+                    p.rotation += p.rSpeed;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+                });
+
+                if (particles[0] && particles[0].y < canvas.height + 50) {
+                    animationFrame = requestAnimationFrame(render);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    cancelAnimationFrame(animationFrame);
+                }
+            }
+
+            render();
+        }
+
+        // ================= EVENT LISTENERS =================
+        document.getElementById('btn-start').addEventListener('click', startGame);
+        document.getElementById('btn-restart').addEventListener('click', startGame);
+
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti-canvas');
+            if (canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+    </script>
+</body>
+</html>
